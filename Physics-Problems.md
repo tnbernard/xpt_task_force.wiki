@@ -1,4 +1,6 @@
-The solver is configured to investigate the advection equation `∂n/∂t + c_s ∇_|| n = 0`, where `∇_||` is the gradient operator along the magnetic field lines. The magnetic geometry is a simple sheared cylinder defined by the safety factor `q(r) = 1 + 2r²`.
+## Advection Problem
+
+The solver is configured to investigate the advection equation $\partial n/\partial t + c_s \nabla_\parallel n = 0$ where $\nabla_\parallel$ is the gradient operator along the magnetic field lines. The magnetic geometry is a simple sheared cylinder defined by the safety factor $q(r) = 1 + 2r^2$.
 
 Two primary initial conditions are provided to test different physical phenomena.
 
@@ -6,7 +8,7 @@ Two primary initial conditions are provided to test different physical phenomena
 
 *   **Initial Condition:** A 2D Gaussian blob of density that is not aligned with the magnetic field.
 *   **Physics:** Because the blob exists across multiple flux surfaces with different `q` values, it is subject to magnetic shear. The parts of the blob at larger radii will advect poloidally at a different effective speed than the parts at smaller radii.
-*   **Expected Result:** The blob should be stretched and twisted into a spiral arm. This tests the solver's ability to correctly capture sheared flows.
+*   **Expected Result:** The blob will smear across the radii at different.
 
   <!-- You would replace this with a real GIF -->
 
