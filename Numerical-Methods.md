@@ -23,6 +23,11 @@ The scheme for the parallel gradient `∇_||` can be selected in `SimConfig` via
 *   **Behavior:** It combines the best of both worlds. It acts like the accurate centered scheme in smooth regions and automatically adds the dissipative upwind scheme near sharp features to suppress oscillations.
 *   **Use Case:** The recommended scheme for general-purpose problems, providing a good balance of accuracy and stability.
 
+### Interpolation Schemes
+* **Bilinear:**
+* **Catmull-rom:**
+* **Hermite:**
+
 ### Comparison of Schemes
 The animation below compares the results for the Isotropic Blob problem using the three spatial schemes with an RK4 integrator.
 
