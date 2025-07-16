@@ -55,11 +55,11 @@ To evaluate the parallel gradient, we need the value of the field at points forw
         *   **Excellent Balance:** Offers an ideal trade-off between accuracy, smoothness, and computational cost for physics simulations. It is significantly smoother than Bilinear and less complex to implement than Hermite splines.
     *   **Cons:** Requires a larger stencil than Bilinear, which means boundary condition handling (like the periodic wrapping in this code) is more complex and essential.
 
-| Scheme                 | Stencil Size | Required Data at Nodes | Accuracy | Derivative Continuity | Use Case in this Solver     |
-| ---------------------- | ------------ | ---------------------- | -------- | --------------------- | --------------------------- |
-| **Bilinear**           | 2x2          | Values only            | First    | Discontinuous (C⁰)    | Too inaccurate/diffusive  |
-| **Cubic Hermite**      | 2x2          | Values and Gradients   | Third    | Continuous (C¹)       | Too complex/memory-heavy  |
-| **Catmull-Rom (Bicubic)** | 4x4          | Values only            | Third    | Continuous (C¹)       | **Implemented (Ideal Choice)** |
+| Scheme                 | Stencil Size | Required Data at Nodes | Accuracy | Derivative Continuity | 
+| ---------------------- | ------------ | ---------------------- | -------- | --------------------- | 
+| **Bilinear**           | 2x2          | Values only            | First    | Discontinuous (C⁰)    | 
+| **Cubic Hermite**      | 2x2          | Values and Gradients   | Third    | Continuous (C¹)       | 
+| **Catmull-Rom (Bicubic)** | 4x4          | Values only            | Third    | Continuous (C¹)       | 
 
 The choice of Catmull-Rom splines for this solver is deliberate, as it provides the necessary smoothness for calculating physical gradients without the overhead of storing those gradients explicitly.
 
