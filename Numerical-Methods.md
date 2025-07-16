@@ -6,7 +6,7 @@ The time integrator can be selected in `SimConfig` via the `integrator_type` var
 *   **`rk4` (Runge-Kutta 4):** A fourth-order accurate method. It is highly accurate and has a much larger stability region than Euler, allowing for significantly larger time steps and faster simulations for a given accuracy.
 
 ### Spatial Discretization Schemes
-The scheme for the parallel gradient `∇_||` can be selected in `SimConfig` via the `scheme_type` variable.
+The scheme for the parallel gradient can be selected in `SimConfig` via the `scheme_type` variable.
 
 #### Centered Differencing (`centered`)
 *   **Method:** A second-order accurate, non-dissipative scheme.
@@ -23,11 +23,11 @@ The scheme for the parallel gradient `∇_||` can be selected in `SimConfig` via
 *   **Behavior:** It combines the best of both worlds. It acts like the accurate centered scheme in smooth regions and automatically adds the dissipative upwind scheme near sharp features to suppress oscillations.
 *   **Use Case:** The recommended scheme for general-purpose problems, providing a good balance of accuracy and stability.
 
-### Interpolation Schemes in FCI
+### Interpolation Schemes
 
-The Flux-Coordinate Independent (FCI) method relies heavily on high-quality interpolation. While data is stored on a simple, fixed Cartesian grid `(x, y)`, the physics operators (like the parallel gradient `∇_||`) are calculated in logical flux coordinates `(r, θ)`.
+The Flux-Coordinate Independent (FCI) method relies heavily on high-quality interpolation. While data is stored on a simple, fixed Cartesian grid `(x, y)`, the physics operators (like the parallel gradient) are calculated in logical flux coordinates `(r, θ)`. The time integrator can be selected in `SimConfig` via the `spline_type` variable.
 
-To evaluate `∇_||`, we need the value of the field at points forward and backward along a magnetic field line. These points almost never coincide exactly with the Cartesian grid nodes. Interpolation is the process of estimating these off-grid values using the surrounding grid data. The choice of interpolation scheme is critical, as it directly impacts the accuracy, stability, and computational cost of the simulation.
+To evaluate the parallel gradient, we need the value of the field at points forward and backward along a magnetic field line. These points almost never coincide exactly with the Cartesian grid nodes. Interpolation is the process of estimating these off-grid values using the surrounding grid data. The choice of interpolation scheme is critical, as it directly impacts the accuracy, stability, and computational cost of the simulation.
 
 #### Bilinear Interpolation
 
