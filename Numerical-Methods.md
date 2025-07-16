@@ -31,7 +31,7 @@ The scheme for the parallel gradient `∇_||` can be selected in `SimConfig` via
 ### Comparison of Schemes
 The animation below compares the results for the Isotropic Blob problem using the three spatial schemes with an RK4 integrator.
 
- <!-- You would replace this with a real GIF -->
+https://github.com/user-attachments/assets/c0241748-6008-40a0-b434-00c4049f8f88
 
 *   **Centered (Left):** Preserves amplitude but shows faint unphysical oscillations around the edges.
 *   **Upwind (Center):** No oscillations, but the blob's amplitude rapidly decays due to numerical diffusion.
