@@ -8,7 +8,7 @@ Two primary initial conditions are provided to test different physical phenomena
 
 *   **Initial Condition:** A 2D Gaussian blob of density that is not aligned with the magnetic field.
 *   **Physics:** Because the blob exists across multiple flux surfaces with different `q` values, it is subject to magnetic shear. The parts of the blob at larger radii will advect poloidally at a different effective speed than the parts at smaller radii.
-*   **Expected Result:** The blob will smear across the radii at different.
+*   **Expected Result:** The blob will smear across the radii at different rates.
 
   <!-- You would replace this with a real GIF -->
 
